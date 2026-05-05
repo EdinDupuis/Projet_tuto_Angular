@@ -1,0 +1,7 @@
+<ul>
+    @for (product of products(); track product.id){ <!--pour perf, checker chacune, rerender dans le DOM si changement au lieu de tout rerender (la liste entière)-->
+    <li>
+        <bot-product-details [product] = "product"/>
+    </li>
+    }
+</ul>

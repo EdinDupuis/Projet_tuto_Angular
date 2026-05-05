@@ -1,0 +1,20 @@
+
+    
+    <div class = "details">
+        <img [src]="getImageUrl(product())" [alt] = "product().name"/> <!-- Ici, alt attend du js ( les []), donc pas besoin d'interpolation, vient checker ça comme une expression-->
+        <div>
+            <h2>{{ product().name }}</h2> <!-- Interpolation expression (C'est calculé en quelques sortes, c'est pas du texte static)-->
+            <p> {{ product().description }} </p>
+            <p> Part type : {{ product().category}} </p>
+        </div>
+    </div>
+    <div class = "price">
+        <!-- <div [ngClass]="{strikethrough: product().discount > 0, 'another-css-class': true}">{{ product().price | currency }}$ </div>  (<= est équivalent) [class.strikethrough]="product().discount > 0" : ça check si la condition est vraie, si oui il applique bien la classe, sinon non-->
+        <div [ngClass]="getPriceClasses()">{{ product().price | currency }}$ </div>
+        @if (product().discount > 0){
+            <div>{{ product().price * (1 - product().discount) | currency }}$</div>
+        }
+    
+        <button class="cta" (click) = "removeFromCart()"> Remove </button>
+    </div>
+

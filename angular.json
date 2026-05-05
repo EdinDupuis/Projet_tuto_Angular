@@ -8,7 +8,7 @@
       "schematics": {},
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
+      "prefix": "bot",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -51,6 +51,9 @@
           "defaultConfiguration": "production"
         },
         "serve": {
+          "options": {
+            "proxyConfig": "proxy.conf.json"    
+          },
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
@@ -82,5 +85,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "3831c02e-4aed-43c4-9343-70a4f4da448e"
   }
 }
